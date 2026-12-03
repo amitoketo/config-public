@@ -1,5 +1,5 @@
 /**
- * Leaflet adapter (see 20261203_122258_map_adapter.js for the interface).
+ * Leaflet adapter (see map_adapter.js for the interface).
  * Used locally: keyless background tiles, no Google account needed.
  */
 

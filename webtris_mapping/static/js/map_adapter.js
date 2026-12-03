@@ -37,9 +37,9 @@
  */
 export async function createMapAdapter(engine, container, options) {
     if (engine === "google") {
-        const { createGoogleMap } = await import("./20261203_122258_map_google.js");
+        const { createGoogleMap } = await import("./map_google.js");
         return createGoogleMap(container, options);
     }
-    const { createLeafletMap } = await import("./20261203_122258_map_leaflet.js");
+    const { createLeafletMap } = await import("./map_leaflet.js");
     return createLeafletMap(container, options);
 }

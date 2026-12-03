@@ -7,7 +7,7 @@
  * event. Here the payload goes straight to plain objects; no hidden data layer.
  */
 
-import { CLUSTER, SHOW_INACTIVE } from "./20261202_225731_config.js";
+import { CLUSTER, SHOW_INACTIVE } from "./config.js";
 
 /**
  * @typedef {Object} Site

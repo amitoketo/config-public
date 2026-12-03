@@ -26,13 +26,13 @@ map option is ignored once a Map ID is set.
 
 **Only the adapter knows which engine is running.** Markers, clusters, popups and the legend build
 plain DOM elements and pass them to an adapter with one small interface (documented at the top of
-`static/js/20261203_122258_map_adapter.js`):
+`static/js/map_adapter.js`):
 
 | File | Engine |
 |---|---|
-| `static/js/20261203_122258_map_adapter.js` | interface + loader (loads the chosen engine on demand) |
-| `static/js/20261203_122258_map_leaflet.js` | Leaflet: `L.map`, `L.marker` + `L.divIcon`, `L.popup`, `L.Control` |
-| `static/js/20261203_122258_map_google.js` | Google: `Map`, `AdvancedMarkerElement`, `InfoWindow`, `map.controls` |
+| `static/js/map_adapter.js` | interface + loader (loads the chosen engine on demand) |
+| `static/js/map_leaflet.js` | Leaflet: `L.map`, `L.marker` + `L.divIcon`, `L.popup`, `L.Control` |
+| `static/js/map_google.js` | Google: `Map`, `AdvancedMarkerElement`, `InfoWindow`, `map.controls` |
 
 ### Porting the Google version to a page of its own
 
@@ -72,10 +72,10 @@ quality), so the map keeps working offline after one load.
 
 | File | Concern |
 |---|---|
-| `20261202_225731_server.py` | entry point, loads `.env`, starts the server |
-| `20261202_225731_settings.py` | every setting, from the environment |
-| `20261202_225731_upstream.py` | allowlisted fetches + disk cache |
-| `20261202_225731_handler.py` | routing: static files and `/api/*` |
+| `server.py` | entry point, loads `.env`, starts the server |
+| `settings.py` | every setting, from the environment |
+| `upstream.py` | allowlisted fetches + disk cache |
+| `handler.py` | routing: static files and `/api/*` |
 | `static/js/..._config.js` | map view, site types and colours, cluster settings, availability bands |
 | `static/js/..._api.js` | `fetch` calls to the proxy |
 | `static/js/..._sites.js` | payload → site objects (was `hydrate`); co-located sites → stacks |
@@ -86,8 +86,8 @@ quality), so the map keeps working offline after one load.
 | `static/js/..._daily_dialog.js` | the daily calendar dialog |
 | `static/js/..._legend.js`, `..._ui.js` | legend; loading overlay and messages |
 | `static/js/..._main.js` | picks the engine, wires the above together |
-| `static/js/20261203_122258_tooltip.js` | the one hover tooltip, and keyboard/click handling for marker elements |
-| `static/js/20261203_122258_map_*.js` | map adapters, see above |
+| `static/js/tooltip.js` | the one hover tooltip, and keyboard/click handling for marker elements |
+| `static/js/map_*.js` | map adapters, see above |
 | `static/vendor/` | Leaflet 1.9.4, Supercluster 8.0.1, d3 7.9.0, verbatim, original names |
 
 Markers and clusters are separate modules: `clusters.js` never draws a site. It takes a

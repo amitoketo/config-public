@@ -1,20 +1,20 @@
 /**
  * Individual site markers. This module draws a single location: one site, or a
  * stack of sites sharing the same coordinates. It knows nothing about clusters
- * (see 20261202_225731_clusters.js), which call `createPointMarker` for every
+ * (see clusters.js), which call `createPointMarker` for every
  * location that is not aggregated at the current zoom.
  *
  * It returns a marker *spec* - a position and a DOM element - rather than a
  * library marker, so the same code serves Leaflet and Google Maps. The map
- * adapter places the element (see 20261203_122258_map_adapter.js).
+ * adapter places the element (see map_adapter.js).
  *
  * The live site used `google.maps.Marker` with PNG pins per type. That class has
  * been deprecated since February 2024; the element below is what goes into its
  * replacement, `AdvancedMarkerElement`, as `content`.
  */
 
-import { INK, SITE_TYPES } from "./20261202_225731_config.js";
-import { makeInteractive } from "./20261203_122258_tooltip.js";
+import { INK, SITE_TYPES } from "./config.js";
+import { makeInteractive } from "./tooltip.js";
 
 /** Marker geometry, in CSS pixels. The hit area is larger than the dot. */
 const DOT = 14; // site dot diameter
@@ -64,7 +64,7 @@ function describe(stack) {
 /**
  * Build the marker for one location.
  *
- * @param {{lat:number, lon:number, sites:import("./20261202_225731_sites.js").Site[]}} stack
+ * @param {{lat:number, lon:number, sites:import("./sites.js").Site[]}} stack
  * @param {Object} handlers
  * @param {(site) => void} handlers.onSiteSelect   a single site was clicked
  * @param {(stack) => void} handlers.onStackSelect a stack was clicked

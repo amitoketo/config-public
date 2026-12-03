@@ -3,8 +3,8 @@
  * The live site had no legend; the colours were only explained in its filter menu.
  */
 
-import { ENABLED_LAYERS, SHOW_INACTIVE, SITE_TYPES } from "./20261202_225731_config.js";
-import { siteSwatch } from "./20261202_225731_markers.js";
+import { ENABLED_LAYERS, SHOW_INACTIVE, SITE_TYPES } from "./config.js";
+import { siteSwatch } from "./markers.js";
 
 /**
  * Add the legend to the map, bottom left.

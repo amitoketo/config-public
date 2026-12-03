@@ -3,8 +3,8 @@
  * UI dialog). Fetches the per-day values for one site and draws the calendar.
  */
 
-import { fetchDailyQuality } from "./20261202_225731_api.js";
-import { drawDailyHeatmap, legendHtml } from "./20261202_225731_heatmap.js";
+import { fetchDailyQuality } from "./api.js";
+import { drawDailyHeatmap, legendHtml } from "./heatmap.js";
 
 const dialog = document.getElementById("daily-dialog");
 const subtitle = dialog.querySelector(".daily-dialog__subtitle");

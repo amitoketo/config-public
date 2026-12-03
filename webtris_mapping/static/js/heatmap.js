@@ -17,8 +17,8 @@
  *   - Newest year at the top of the daily calendar.
  */
 
-import { AVAILABILITY_BANDS, NO_DATA } from "./20261202_225731_config.js";
-import { hideTooltip, showTooltip } from "./20261203_122258_tooltip.js";
+import { AVAILABILITY_BANDS, NO_DATA } from "./config.js";
+import { hideTooltip, showTooltip } from "./tooltip.js";
 
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 const MONTH_NAMES = d3.timeFormat("%b");

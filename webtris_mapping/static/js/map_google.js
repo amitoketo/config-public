@@ -1,5 +1,5 @@
 /**
- * Google Maps adapter (see 20261203_122258_map_adapter.js for the interface).
+ * Google Maps adapter (see map_adapter.js for the interface).
  * This is the version to take back to the live WebTRIS site.
  *
  * Replaces the live site's deprecated pieces:

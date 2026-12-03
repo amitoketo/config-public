@@ -19,7 +19,7 @@ from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler
 from typing import Any, Callable
 
-INDEX_FILE = "20261202_225731_index.html"
+INDEX_FILE = "index.html"
 
 # Each API route is a regex over the path and a function of the matched integer.
 _ROUTES: list[tuple[re.Pattern[str], str]] = [

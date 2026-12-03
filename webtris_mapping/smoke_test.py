@@ -1,6 +1,6 @@
 """Headless smoke test for the local WebTRIS map. The server must already be running.
 
-    make webtris-map-smoke     (both engines; runs:
+    make smoke     (both engines; runs:
         uv run --with playwright python <this file> <leaflet|google> [base_url] [out_dir])
 
 Checks, then writes screenshots to out_dir (default tmp/<stamp>_webtris_map_smoke_<engine>/):

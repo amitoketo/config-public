@@ -1,11 +1,11 @@
 /**
  * Marker aggregation: groups nearby locations into clusters and keeps the map
  * in step with the current view. Drawing an individual location is delegated
- * to a `createPointMarker` function passed in (see 20261202_225731_markers.js),
+ * to a `createPointMarker` function passed in (see markers.js),
  * so the two concerns stay separate.
  *
  * No mapping library is used here: markers go on the map through the adapter
- * (20261203_122258_map_adapter.js), so this file runs unchanged on Leaflet and
+ * (map_adapter.js), so this file runs unchanged on Leaflet and
  * on Google Maps. On Google this replaces MarkerClusterer outright; it does the
  * same job as @googlemaps/markerclusterer with its SuperClusterAlgorithm, but
  * reconciles markers instead of re-creating them all on every "idle".
@@ -27,8 +27,8 @@
  * the map outside that reconcile step, so nothing can be left behind.
  */
 
-import { CLUSTER, INK, SITE_TYPES } from "./20261202_225731_config.js";
-import { makeInteractive } from "./20261203_122258_tooltip.js";
+import { CLUSTER, INK, SITE_TYPES } from "./config.js";
+import { makeInteractive } from "./tooltip.js";
 
 /** Site types in display order, used for counts and ring segments. */
 const TYPE_ORDER = Object.entries(SITE_TYPES)
@@ -124,7 +124,7 @@ function clusterLabel(props) {
  */
 export class ClusterLayer {
     /**
-     * @param {Object} adapter map adapter (20261203_122258_map_adapter.js)
+     * @param {Object} adapter map adapter (map_adapter.js)
      * @param {(stack) => {lat, lon, element, zIndex}} createPointMarker builds one un-aggregated location
      */
     constructor(adapter, createPointMarker) {

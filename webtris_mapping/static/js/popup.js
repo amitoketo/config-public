@@ -8,14 +8,14 @@
  *
  * Content is built as DOM nodes rather than concatenated HTML, so a site
  * description can never inject markup. The map adapter shows it in a Leaflet
- * popup or a Google InfoWindow (20261203_122258_map_adapter.js).
+ * popup or a Google InfoWindow (map_adapter.js).
  */
 
-import { fetchMonthlyQuality } from "./20261202_225731_api.js";
-import { openDailyDialog } from "./20261202_225731_daily_dialog.js";
-import { drawMonthlyHeatmap, legendHtml } from "./20261202_225731_heatmap.js";
-import { siteSwatch } from "./20261202_225731_markers.js";
-import { SITE_TYPES } from "./20261202_225731_config.js";
+import { fetchMonthlyQuality } from "./api.js";
+import { openDailyDialog } from "./daily_dialog.js";
+import { drawMonthlyHeatmap, legendHtml } from "./heatmap.js";
+import { siteSwatch } from "./markers.js";
+import { SITE_TYPES } from "./config.js";
 
 /** Small helper: create an element with a class and optional text. */
 function el(tag, className, text) {
@@ -32,7 +32,7 @@ function el(tag, className, text) {
  * marker, because markers come and go as clusters redraw.
  *
  * @param {Object} adapter map adapter
- * @param {import("./20261202_225731_sites.js").Site} site
+ * @param {import("./sites.js").Site} site
  * @param {{onClose?: () => void}} [options]
  * @returns {{refresh: () => void, close: () => void}}
  */

@@ -13,16 +13,16 @@
  * WEBTRIS_MAP_ENGINE from .env (default leaflet). Only the adapter differs.
  */
 
-import { ENABLED_LAYERS, MAP_VIEW, SITE_FOCUS_ZOOM, SITE_TYPES } from "./20261202_225731_config.js";
-import { fetchLayer } from "./20261202_225731_api.js";
-import { findSite, groupIntoStacks, parseLayer } from "./20261202_225731_sites.js";
-import { createPointMarker, markSelected } from "./20261202_225731_markers.js";
-import { ClusterLayer } from "./20261202_225731_clusters.js";
-import { openSitePopup, openStackPopup } from "./20261202_225731_popup.js";
-import { addLegend } from "./20261202_225731_legend.js";
-import { hideLoading, showLoading, toast } from "./20261202_225731_ui.js";
-import { createMapAdapter } from "./20261203_122258_map_adapter.js";
-import { hideTooltip } from "./20261203_122258_tooltip.js";
+import { ENABLED_LAYERS, MAP_VIEW, SITE_FOCUS_ZOOM, SITE_TYPES } from "./config.js";
+import { fetchLayer } from "./api.js";
+import { findSite, groupIntoStacks, parseLayer } from "./sites.js";
+import { createPointMarker, markSelected } from "./markers.js";
+import { ClusterLayer } from "./clusters.js";
+import { openSitePopup, openStackPopup } from "./popup.js";
+import { addLegend } from "./legend.js";
+import { hideLoading, showLoading, toast } from "./ui.js";
+import { createMapAdapter } from "./map_adapter.js";
+import { hideTooltip } from "./tooltip.js";
 
 // ---------------------------------------------------------------------------
 // 1. Map
