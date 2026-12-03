@@ -1,0 +1,6 @@
+[project]
+name = "webtris-mapping"
+version = "0.1.0"
+description = "Local rebuild of the WebTRIS site map (Leaflet or Google Maps) behind a small caching proxy"
+requires-python = ">=3.10"
+dependencies = ["python-dotenv"]

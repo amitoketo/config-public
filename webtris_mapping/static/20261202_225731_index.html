@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  Local WebTRIS site map.
+
+  A rebuild of the map page at https://webtris.nationalhighways.co.uk/ limited to
+  the map, the site markers and their aggregates, and the site popup with its
+  availability heatmap. Data comes from the live site through the local Python
+  proxy (/api/...).
+
+  Two map engines, chosen with ?map=leaflet / ?map=google (default from .env):
+    Leaflet 1.9.4        vendored, keyless tiles; loaded by js/..._map_leaflet.js
+    Google Maps JS API   needs WEBTRIS_MAP_GOOGLE_API_KEY; loaded by js/..._map_google.js
+  Engine-neutral libraries, vendored under /static/vendor:
+    Supercluster 8.0.1   marker aggregation (replaces MarkerClusterer v1, 2010)
+    d3 7.9.0             heatmaps and cluster rings (the live site uses d3 4.9.1)
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WebTRIS - Site Map (local)</title>
+    <link rel="stylesheet" href="/static/css/20261202_225731_map.css">
+</head>
+<body>
+    <!-- The map fills the window. -->
+    <div id="map" aria-label="Map of WebTRIS measurement sites"></div>
+
+    <!-- Shown while the four site layers download (the first run takes a few seconds). -->
+    <div id="loading" class="loading" role="status">
+        <div class="loading__box">
+            <div class="loading__spinner" aria-hidden="true"></div>
+            <span class="loading__text">Loading sites…</span>
+        </div>
+    </div>
+
+    <!-- Short-lived messages, e.g. a layer that failed to load. -->
+    <div id="toast" class="toast" role="alert" hidden></div>
+
+    <!-- Daily availability calendar, opened from the popup's monthly heatmap.
+         A native <dialog> replaces the jQuery UI dialog on the live site. -->
+    <dialog id="daily-dialog" class="daily-dialog" aria-labelledby="daily-dialog-title">
+        <header class="daily-dialog__header">
+            <div>
+                <h2 id="daily-dialog-title">Daily availability</h2>
+                <p class="daily-dialog__subtitle"></p>
+            </div>
+            <button type="button" class="daily-dialog__close" aria-label="Close">&times;</button>
+        </header>
+        <div class="daily-dialog__body"></div>
+    </dialog>
+
+    <!-- Engine-neutral libraries, loaded as globals (Supercluster, d3).
+         The map library itself is loaded by its adapter. -->
+    <script src="/static/vendor/supercluster.min.js"></script>
+    <script src="/static/vendor/d3.min.js"></script>
+
+    <!-- Application code, as ES modules. -->
+    <script type="module" src="/static/js/20261202_225731_main.js"></script>
+</body>
+</html>

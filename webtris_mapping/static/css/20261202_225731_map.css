@@ -1,0 +1,185 @@
+/*
+ * Styles for the local WebTRIS map.
+ * Colours for data (site types, availability) live in js/..._config.js; this
+ * file only holds neutral surfaces, text and layout.
+ */
+
+:root {
+    --surface: #ffffff;
+    --surface-2: #f6f6f4;
+    --border: #dddcd7;
+    --text: #0b0b0b;
+    --text-2: #52514e;
+    --text-3: #77766f;
+    --focus: #2a78d6;
+    --error: #b42318;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    --radius: 8px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+}
+
+html, body, #map { height: 100%; margin: 0; }
+[hidden] { display: none !important; }
+.muted { color: var(--text-3); margin: 4px 0; font-size: 12px; }
+.error { color: var(--error); margin: 4px 0; font-size: 12px; }
+
+/* --- Loading overlay and messages ------------------------------------------ */
+
+.loading {
+    position: fixed; inset: 0; z-index: 2000;
+    display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.55);
+}
+.loading__box {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px; border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow); font-size: 14px;
+}
+.loading__spinner {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 3px solid var(--border); border-top-color: var(--text-2);
+    animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toast {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 2100;
+    padding: 10px 14px; border-radius: var(--radius); font-size: 13px;
+    background: var(--text); color: var(--surface); box-shadow: var(--shadow);
+}
+
+/* --- Markers ----------------------------------------------------------------- */
+
+/*
+ * Marker elements are built by markers.js / clusters.js and placed by the map
+ * adapter inside an anchor wrapper that centres them on their point:
+ *   Leaflet: a zero-size host at the point, so shift back by half each way.
+ *   Google:  AdvancedMarkerElement sits on its bottom centre, so shift down by half.
+ */
+.leaflet-marker-icon.wt-marker-host { background: none; border: 0; }
+.wt-anchor--leaflet { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
+.wt-anchor--google { transform: translateY(50%); }
+/* The Google marker host keeps its unshifted box, which would swallow clicks
+   meant for the marker drawn below it. Only the visible element takes events. */
+gmp-advanced-marker:has(.wt-anchor--google) { pointer-events: none !important; }
+.wt-anchor--google [data-wt-marker] { pointer-events: auto; }
+
+.site-marker { position: relative; width: 26px; height: 26px; cursor: pointer; }
+.cluster-marker { position: relative; cursor: pointer; }
+.site-marker svg, .cluster-marker svg { display: block; overflow: visible; }
+.site-marker svg { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
+.cluster-marker svg { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.3)); transition: transform 0.12s; }
+.cluster-marker:hover svg { transform: scale(1.08); }
+
+/* Selected site: a dark halo behind the dot. */
+.site-marker.is-selected svg { transform: scale(1.25); filter: drop-shadow(0 0 0 var(--text)) drop-shadow(0 0 3px rgba(11, 11, 11, 0.6)); }
+
+/* Count badge on a stack of co-located sites. */
+.site-marker--stack { position: relative; }
+.stack-badge {
+    position: absolute; top: -3px; right: -5px;
+    min-width: 14px; height: 14px; padding: 0 3px; box-sizing: border-box;
+    border-radius: 7px; background: var(--surface); color: var(--text);
+    border: 1px solid var(--text-2);
+    font-size: 10px; font-weight: 700; line-height: 12px; text-align: center;
+}
+
+/* Keyboard focus on any marker. */
+[data-wt-marker] { outline: none; }
+[data-wt-marker]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 50%; }
+
+/* The one hover tooltip (markers, clusters, heatmap cells), see tooltip.js. */
+.wt-tooltip {
+    position: fixed; z-index: 3000; pointer-events: none;
+    padding: 5px 8px; border-radius: 6px; background: var(--text); color: var(--surface);
+    font-size: 12px; line-height: 1.35; box-shadow: var(--shadow); white-space: nowrap;
+}
+
+/* --- Legend ------------------------------------------------------------------ */
+
+.map-legend {
+    max-width: 210px; padding: 10px 12px; border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow); font-size: 12px;
+}
+.map-legend h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-2); }
+.map-legend ul { list-style: none; margin: 0; padding: 0; }
+.map-legend li { display: flex; align-items: center; gap: 7px; padding: 2px 0; }
+.map-legend__count { margin-left: auto; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.map-legend__note { margin: 7px 0 0; color: var(--text-2); line-height: 1.35; }
+.swatch { flex: none; vertical-align: -1px; }
+
+/* Google controls sit flush to the map edge; Leaflet's already have a margin. */
+.map-legend.wt-control--google { margin: 0 0 24px 10px; }
+
+/* --- Popups ------------------------------------------------------------------ */
+
+/* Google InfoWindow: its header shows the title beside the close button, so the
+   card's own title is hidden (map_google.js adds .wt-has-header). */
+.site-card.wt-has-header > .site-card__title,
+.site-card.wt-has-header > .site-card__header > .site-card__title { display: none; }
+.wt-infowindow-title { margin: 4px 0 0; font-size: 16px; }
+.gm-style .gm-style-iw-c { padding-left: 16px; font-family: inherit; }
+.gm-style .site-card { font-size: 13px; line-height: 1.4; color: var(--text); padding-right: 14px; } /* InfoWindow content has no right padding */
+
+.site-popup .leaflet-popup-content-wrapper { border-radius: 10px; box-shadow: var(--shadow); }
+.site-popup .leaflet-popup-content { margin: 14px 16px; font-size: 13px; line-height: 1.4; }
+.site-popup a.leaflet-popup-close-button { top: 6px; right: 6px; font-size: 20px; color: var(--text-3); }
+
+.site-card__title { margin: 0 18px 2px 0; font-size: 16px; font-weight: 650; }
+.site-card__meta { display: flex; align-items: center; gap: 4px; color: var(--text-2); font-size: 12px; }
+.site-card__description { margin: 8px 0; color: var(--text-2); font-size: 12px; overflow-wrap: anywhere; }
+
+.site-card__facts { display: flex; gap: 14px; margin: 0 0 10px; padding: 7px 10px; border-radius: 6px; background: var(--surface-2); }
+.site-card__facts div { display: flex; flex-direction: column; }
+.site-card__facts dt { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-3); }
+.site-card__facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+.site-card__section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+.site-card__section-head h4 { margin: 0; font-size: 12px; font-weight: 600; }
+.link-button { border: 0; padding: 0; background: none; color: var(--focus); font: inherit; font-size: 12px; cursor: pointer; }
+.link-button:hover { text-decoration: underline; }
+.site-card__heatmap { min-height: 40px; }
+
+/* List of sites sharing one location. */
+.stack-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 260px; overflow-y: auto; }
+.stack-list__item {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    padding: 6px 8px; border: 0; border-radius: 6px; background: none;
+    font: inherit; text-align: left; cursor: pointer;
+}
+.stack-list__item:hover, .stack-list__item:focus-visible { background: var(--surface-2); outline: none; }
+.stack-list__text { display: flex; flex-direction: column; }
+.stack-list__name { font-weight: 600; }
+.stack-list__sub { font-size: 11px; color: var(--text-2); }
+
+/* --- Heatmaps ---------------------------------------------------------------- */
+
+.monthly-heatmap.is-clickable { cursor: pointer; }
+.monthly-heatmap rect:hover, .daily-heatmap rect:hover { stroke: var(--text); stroke-width: 1.5; }
+.axis-label { font-size: 9px; fill: var(--text-3); }
+.year-label { font-size: 11px; font-weight: 600; fill: var(--text-2); }
+.year-summary { font-size: 11px; fill: var(--text-2); }
+.month-outline path { fill: none; stroke: var(--text-2); stroke-width: 0.6; pointer-events: none; }
+
+.heat-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 11px; color: var(--text-2); }
+.heat-legend__item { display: inline-flex; align-items: center; gap: 4px; }
+.heat-legend__item i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+
+/* --- Daily availability dialog ---------------------------------------------- */
+
+.daily-dialog {
+    max-width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px);
+    padding: 0; border: 0; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+.daily-dialog::backdrop { background: rgba(11, 11, 11, 0.35); }
+.daily-dialog__header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 14px 18px 8px; border-bottom: 1px solid var(--border);
+}
+.daily-dialog__header h2 { margin: 0; font-size: 16px; }
+.daily-dialog__subtitle { margin: 2px 0 0; font-size: 12px; color: var(--text-2); }
+.daily-dialog__close { border: 0; background: none; font-size: 24px; line-height: 1; color: var(--text-3); cursor: pointer; }
+.daily-dialog__body { padding: 10px 18px 16px; overflow: auto; max-height: calc(100vh - 140px); }
+.daily-calendar svg { display: block; margin-top: 6px; }
